@@ -56,7 +56,7 @@ public struct PullRequestAction: Sendable, Decodable {
     }
 
     public var target: PullRequestTarget
-    /// comment / approve / request_changes / close / merge / submit_review / reply_thread。
+    /// comment / approve / request_changes / close / merge / submit_review / reply_thread / mark_ready / enable_auto_merge / disable_auto_merge。
     public var action: String
     public var body: String?
     public var mergeMethod: String?
@@ -307,6 +307,14 @@ extension PullRequestWorkbench {
             }
         case "submit_review": try await submitReview(action, detail)
         case "reply_thread": try await reply(action, detail)
+        case "mark_ready":
+            guard detail.canMarkReady else { throw PullRequestFailure("Mark ready unavailable") }
+            try await markReady(number: number, branch: detail.headBranch)
+        case "enable_auto_merge", "disable_auto_merge":
+            guard detail.canAutoMerge else { throw PullRequestFailure("Auto-merge unavailable") }
+            if action.action == "disable_auto_merge" { return try await disableAutoMerge(number: number, branch: detail.headBranch) }
+            let chosen = action.mergeMethod ?? ""
+            try await enableAutoMerge(number: number, branch: detail.headBranch, method: chosen.isEmpty ? preferredMergeMethod : chosen)
         default: throw PullRequestFailure("Invalid review action")
         }
     }

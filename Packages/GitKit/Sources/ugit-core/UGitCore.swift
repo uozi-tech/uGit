@@ -179,10 +179,13 @@ enum UGitCore {
             case "checkpoint":
                 let arguments = try Arguments(raw.dropFirst(), allowed: ["--repo"])
                 try await CheckpointInput.run(client: writer, in: arguments.directory("--repo"))
+            case "read":
+                let arguments = try Arguments(raw.dropFirst(), allowed: ["--repo"])
+                try await ReadInput.run(client: client, in: arguments.directory("--repo"))
             case "pull-request":
                 try await PullRequestSession.run()
             default:
-                throw Failure(code: "unknown_command", message: "Usage: ugit-core version | panel-state | file-diff | cleanup-scan | delete-branch | restore-branch | commit | push | change | checkpoint | pull-request")
+                throw Failure(code: "unknown_command", message: "Usage: ugit-core version | panel-state | file-diff | cleanup-scan | delete-branch | restore-branch | commit | push | change | checkpoint | read | pull-request")
             }
         } catch {
             try? emit(Envelope<String>(ok: false, error: describe(error)))

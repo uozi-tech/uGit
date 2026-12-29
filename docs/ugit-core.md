@@ -24,18 +24,37 @@
 | `push` | `--repo --remote --branch [--force-with-lease true]` | 是。跑 pre-push，设上游 |
 | `change` | `--repo`，标准输入一个 `GitHostedChange` | 是。暂存、取消暂存、丢弃、储藏、获取、拉取、变基、切换分支：冲突时停在原地，不自动回退。工作树的创建、移除、改名、推送和交付：交付失败时回到交付前，每条 git 命令各限时 30 秒 |
 | `checkpoint` | `--repo`，标准输入 `{"operation","ref","other"?,"limit"?,"limitsFirst"?}` | `save`、`restore` 会；`preview`、`stats` 不会。只认 `refs/tolo/checkpoints/`；太大时报 `checkpoint_too_large` |
-| `pull-request` | 标准输入，见下 | 看 `operation`：`perform`、`create`、`merge`、`enable-auto-merge`、`disable-auto-merge`、`mark-ready` 会改 PR，其余只读 |
+| `read` | `--repo`，标准输入 `{"operation",…}`，见下 | 否 |
+| `pull-request` | 标准输入，见下 | 看 `operation`：`perform`、`create`、`merge`、`enable-auto-merge`、`disable-auto-merge`、`mark-ready`、`rerun-checks` 会改 PR 或重跑 CI，其余只读 |
 
 `commit` / `push` / `change` 的输出直接给用户看，语言跟随用户；其他命令固定英文。它们和 App 里的提交、推送不是一套行为（App 跑 hook、用托管账号），改动时两边分开看。
 
 路径用字符串传。文件名不是 UTF-8 时报 `unsupported_file_name`，什么都没做，由调用方自己处理。
 
+## 只读查询
+
+`read` 的 `operation`：
+
+| `operation` | 参数 | 结果 |
+|---|---|---|
+| `ask` | `questions`：一组 `{"kind","name"?,"other"?,"count"?,"all"?,"ignored"?}` | 按顺序的 `{"value"?,"failure"?,"exitCode"}`。一次问几个会同时查。`kind` 固定为 `GitQuestion` 里那些，不能借它跑任意 git 命令 |
+| `commits` / `commit` | `limit` / `commit` | 提交列表 |
+| `files` / `patch` | `commit`；加 `workingTree` 是和工作区比，加 `to` 是和两者的共同祖先比。`patch` 还有 `path`、`context`、`fullContext` | 改动的文件和行数 / 补丁（base64） |
+| `content` | `path`、`commit`（不给就是暂存区）、`limit` | 文件内容（base64）；没有时为空，太大时 `tooLarge` |
+| `first-text` | `commit`、`paths`、`limit` | 第一个有内容的普通文件 |
+| `messages` | `commit`、`to`、`limit`、`skipEquivalent` | 两者之间的提交说明 |
+| `stashes`、`branches` | | 储藏；本地分支和判断默认分支要的事实 |
+| `file-list` | `limit`、`untrackedOnly`、`ignored`（通配模式） | 文件清单 |
+| `merge-text` | `base`、`current`、`intended` | 三方合并的结果，有冲突时为空 |
+
+`panel-state` 的 `index` 是暂存区的指纹，只用来发现变化。
+
 ## PR
 
 `pull-request` 用 `Packages/HostingKit` 的 `PullRequestWorkbench`，支持 GitHub、Gitea、GitLab。内核不联网：令牌、代理、证书、缓存都在调用方。
 
-1. 调用方写一行 JSON：`operation`（`list`、`detail`、`diff`、`timeline`、`threads`、`watch`、`perform`，以及按分支的 `delivery`、`create`、`merge`、`enable-auto-merge`、`disable-auto-merge`、`mark-ready`）、`host`、`base`、`repository`、`owner`、`name`、`authenticated` 和各操作的参数。
-2. 内核每要一次网络就输出一行 `{"call":{"id","method","url","body"?,"cache"?,"tag"?}}`，`body` 是 base64。`cache` 为 `conditional` 时用 ETag，为 `brief` 时同一个 `url` 加 `tag` 可以短暂复用。
+1. 调用方写一行 JSON：`operation`（`list`、`detail`、`diff`、`timeline`、`threads`、`watch`、`perform`，以及按分支的 `delivery`、`create`、`merge`、`enable-auto-merge`、`disable-auto-merge`、`mark-ready`，以及 `check-log`、`rerun-checks`）、`host`、`base`、`repository`、`owner`、`name`、`authenticated` 和各操作的参数。
+2. 内核每要一次网络就输出一行 `{"call":{"id","method","url","body"?,"cache"?,"tag"?}}`，`body` 是 base64。`cache` 为 `conditional` 时用 ETag，为 `brief` 时同一个 `url` 加 `tag` 可以短暂复用；为 `log-tail` 时是 CI 日志，要跟随跳转（换主机就去掉令牌），只回最后 256 KB，前面有省略时带 `"truncated":true`。
 3. 调用方回一行 `{"id","status","body"?,"notModified"?}`，没连上就回 `{"id","error"}`。可以并发、乱序。附令牌之前必须核对地址属于这个仓库的 API。
 4. 常驻时，内核的请求在 `reply` 里，回复写成 `{"id","answer":{…}}`，外层 `id` 是这次操作的，里层是这次网络请求的。
 5. 最后一行是普通结果；平台拒绝或规则不允许时错误码是 `pull_request_failed`，分支没有 PR 时是 `pull_request_missing`。

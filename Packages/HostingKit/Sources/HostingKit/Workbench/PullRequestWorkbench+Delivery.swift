@@ -9,6 +9,8 @@ public struct PullRequestDelivery: Sendable, Encodable {
         public var status = "completed"
         public var conclusion: String
         public var detailsUrl: String
+        public var runId = ""
+        public var jobId = ""
     }
 
     public var provider: String
@@ -163,12 +165,7 @@ extension PullRequestWorkbench {
         )
         if result.autoMergeEnabled { result.autoMergeMethod = pull["squash"].bool ? "squash" : "merge" }
         if result.isOngoing {
-            let detailed = pull["detailed_merge_status"].string.trimmed.lowercased(), legacy = pull["merge_status"].string.trimmed.lowercased()
-            if pull["has_conflicts"].bool || detailed == "conflict" || legacy == "cannot_be_merged" {
-                result.mergeable = "conflicting"
-            } else if detailed == "mergeable" || legacy == "can_be_merged" {
-                result.mergeable = "mergeable"
-            }
+            result.mergeable = Self.gitLabMergeable(pull)
         }
         let pipeline = pull["head_pipeline"]
         if !pipeline.isNull {
@@ -206,7 +203,9 @@ extension PullRequestWorkbench {
                 // 允许失败的任务不拦合并。
                 if job["allow_failure"].bool { result.checksPassed += 1; continue }
                 let name = job["name"].string.trimmed
-                result.failedChecks.append(.init(name: name.isEmpty ? "job" : name, conclusion: status, detailsUrl: job["web_url"].string.trimmed))
+                let url = job["web_url"].string.trimmed, id = job["id"].int
+                result.failedChecks.append(.init(name: name.isEmpty ? "job" : name, conclusion: status, detailsUrl: url,
+                                                 jobId: id > 0 ? String(id) : CheckLink.gitLabJob(url)))
             default: pending += 1
             }
         }

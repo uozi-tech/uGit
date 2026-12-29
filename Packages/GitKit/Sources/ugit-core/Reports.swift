@@ -34,35 +34,46 @@ struct PanelReport: Encodable {
     var branchRemote: String?
     /// 各 remote 的 HEAD、常见主干名，以及与当前分支同名的远端分支。
     var references: [Reference]
+    /// 暂存区内容的指纹，变了就说明暂存区变了；只能和自己以前的值比。
+    var index: String
 
     static let trunkNames = ["main", "master", "dev", "develop"]
 
     static func read(client: GitClient, directory: URL) async throws -> PanelReport {
+        async let index = client.indexFingerprint(in: directory)
         async let remotes = client.runner.run(["remote", "-v"], in: directory, options: .readOnly).stdoutString
         let state = try await client.workingTreeState(at: directory)
         let branch = state.status.branch.branchName
-        var configOptions = GitRunOptions.readOnly
-        configOptions.acceptedExitCodes = [0, 1]
-        async let branchRemote = branch == nil ? nil : client.runner.run(
-            ["config", "--get", "branch.\(branch!).remote"], in: directory, options: configOptions
-        ).trimmedStdout
-        let patterns = trunkNames.map { "refs/heads/\($0)" } + (["HEAD"] + trunkNames + (branch.map { [$0] } ?? [])).map { "refs/remotes/*/\($0)" }
-        async let references = client.runner.run(
-            ["for-each-ref", "--format=%(refname)%00%(objectname)%00%(symref)"] + patterns, in: directory, options: .readOnly
-        ).stdoutString
+        let (_, branchRemote, references) = try await remoteFacts(client: client, directory: directory, branch: branch, remotes: "")
         let tracking = state.status.branch.aheadBehind
         return PanelReport(
             root: state.root.path, gitDir: state.gitDirectory.path, branch: branch, head: state.status.branch.oid,
             upstream: tracking == nil ? nil : state.status.branch.upstream,
             ahead: tracking?.ahead ?? 0, behind: tracking?.behind ?? 0, stashes: state.status.stashCount,
             files: zip(state.status.entries, state.lineCounts).map(file),
-            remotes: try await remotes, branchRemote: try await branchRemote,
-            references: try await references.split(separator: "\n").compactMap { line in
-                let fields = line.split(separator: "\0", omittingEmptySubsequences: false).map(String.init)
-                guard fields.count == 3 else { return nil }
-                return Reference(name: fields[0], sha: fields[1], target: fields[2].isEmpty ? nil : fields[2])
-            }
+            remotes: try await remotes, branchRemote: branchRemote, references: references, index: try await index
         )
+    }
+
+    /// 判断默认 remote 和主干要的事实。`remotes` 已经在读时传进来，不再读一次。
+    static func remoteFacts(
+        client: GitClient, directory: URL, branch: String?, remotes known: String? = nil
+    ) async throws -> (remotes: String, branchRemote: String?, references: [Reference]) {
+        async let remotes = known == nil ? client.runner.run(["remote", "-v"], in: directory, options: .readOnly).stdoutString : known!
+        var configOptions = GitRunOptions.readOnly
+        configOptions.acceptedExitCodes = [0, 1]
+        async let branchRemote = branch == nil ? nil : client.runner.run(
+            ["config", "--get", "branch.\(branch!).remote"], in: directory, options: configOptions
+        ).trimmedStdout
+        let patterns = trunkNames.map { "refs/heads/\($0)" } + (["HEAD"] + trunkNames + (branch.map { [$0] } ?? [])).map { "refs/remotes/*/\($0)" }
+        let references = try await client.runner.run(
+            ["for-each-ref", "--format=%(refname)%00%(objectname)%00%(symref)"] + patterns, in: directory, options: .readOnly
+        ).stdoutString.split(separator: "\n").compactMap { line -> Reference? in
+            let fields = line.split(separator: "\0", omittingEmptySubsequences: false).map(String.init)
+            guard fields.count == 3 else { return nil }
+            return Reference(name: fields[0], sha: fields[1], target: fields[2].isEmpty ? nil : fields[2])
+        }
+        return (try await remotes, try await branchRemote, references)
     }
 
     private static func file(_ entry: GitStatusEntry, _ count: GitWorkingTreeState.LineCount) -> File {

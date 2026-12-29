@@ -23,6 +23,7 @@ enum PullRequestSession {
         var branch: String?
         var deleteBranch: Bool?
         var creation: PullRequestCreation?
+        var check: PullRequestCheckRequest?
     }
 
     static func run() async throws {
@@ -56,6 +57,8 @@ enum PullRequestSession {
             guard let action = input.action else { throw Failure(code: "invalid_arguments", message: "perform needs an action") }
             try await workbench.perform(action, preferredMergeMethod: method)
             try finish([String: String]())
+        case "check-log": try finish(await workbench.checkLog(number: number, input.check ?? PullRequestCheckRequest()))
+        case "rerun-checks": try finish(await workbench.rerunFailedChecks(number: number, runId: input.check?.runId ?? ""))
         case "delivery": try finish(["pullRequest": await workbench.delivery(branch: input.branch ?? "")])
         case "create":
             guard let creation = input.creation else { throw Failure(code: "invalid_arguments", message: "create needs a creation") }
@@ -86,7 +89,7 @@ final class CallerTransport: PullRequestTransport, Sendable {
         var method: String
         var url: String
         var body: Data?
-        /// conditional / brief。
+        /// conditional / brief / log-tail。
         var cache: String?
         var tag: String?
     }
@@ -96,6 +99,7 @@ final class CallerTransport: PullRequestTransport, Sendable {
         var status: Int?
         var body: Data?
         var notModified: Bool?
+        var truncated: Bool?
         var error: String?
     }
 
@@ -112,7 +116,8 @@ final class CallerTransport: PullRequestTransport, Sendable {
         if let error = reply.error {
             waiting?.resume(throwing: PullRequestFailure(error))
         } else {
-            waiting?.resume(returning: PullRequestReply(status: reply.status ?? 0, body: reply.body ?? Data(), notModified: reply.notModified ?? false))
+            waiting?.resume(returning: PullRequestReply(status: reply.status ?? 0, body: reply.body ?? Data(), notModified: reply.notModified ?? false,
+                                                             truncated: reply.truncated ?? false))
         }
     }
 
@@ -146,6 +151,7 @@ final class CallerTransport: PullRequestTransport, Sendable {
         switch call.cache {
         case .conditional: line.cache = "conditional"
         case .brief(let tag): (line.cache, line.tag) = ("brief", tag)
+        case .logTail: line.cache = "log-tail"
         case nil: break
         }
         let message = ["call": line]

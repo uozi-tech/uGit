@@ -42,6 +42,20 @@ extension GitClient {
         return GitWorkingTreeState(root: root, gitDirectory: URL(fileURLWithPath: lines[1], isDirectory: true), status: status, lineCounts: counts)
     }
 
+    /// 暂存区里每个条目（模式、对象、阶段、路径）的指纹。
+    public func indexFingerprint(in directory: URL) async throws -> String {
+        let output = try await runner.run(["ls-files", "--stage", "-z", "--full-name", "--", ":(top)"], in: directory, options: .readOnly)
+        // 两个起点不同的 FNV-1a：只用来发现变化，不防人故意撞。
+        var hashes: (UInt64, UInt64) = (0xcbf2_9ce4_8422_2325, 0x6c62_272e_07bb_0142)
+        output.stdout.withUnsafeBytes { bytes in
+            for byte in bytes {
+                hashes.0 = (hashes.0 ^ UInt64(byte)) &* 0x100_0000_01b3
+                hashes.1 = (hashes.1 &+ UInt64(byte) &+ 1) &* 0x100_0000_01b3
+            }
+        }
+        return "\(output.stdout.count)-\(String(hashes.0, radix: 16))-\(String(hashes.1, radix: 16))"
+    }
+
     private func lineCounts(
         for status: GitStatus, bulk: [String: GitWorkingTreeState.LineCount], in root: URL
     ) async throws -> [GitWorkingTreeState.LineCount] {

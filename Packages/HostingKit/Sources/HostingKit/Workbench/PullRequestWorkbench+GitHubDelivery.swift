@@ -92,11 +92,7 @@ extension PullRequestWorkbench {
             state: state,
             checksStatus: "unknown", reviewDecision: CheckRules.gitHubReview(raw["reviewDecision"]), updatedAt: raw["updatedAt"].string.trimmed
         )
-        result.mergeable = switch raw["mergeable"].string {
-        case "MERGEABLE": "mergeable"
-        case "CONFLICTING": "conflicting"
-        default: "unknown"
-        }
+        result.mergeable = Self.gitHubMergeable(raw)
         if !raw["autoMergeRequest"].isNull {
             (result.autoMergeEnabled, result.autoMergeMethod) = (true, PullRequestMergeChoice.normalized(raw["autoMergeRequest"]["mergeMethod"].string))
         }
@@ -111,7 +107,8 @@ extension PullRequestWorkbench {
             case "failing":
                 let name = [item["name"], item["context"]].map(\.string.trimmed).first { !$0.isEmpty } ?? "check"
                 let url = [item["detailsUrl"], item["targetUrl"]].map(\.string.trimmed).first { !$0.isEmpty } ?? ""
-                result.failedChecks.append(.init(name: name, conclusion: conclusion.isEmpty ? state : conclusion, detailsUrl: url))
+                result.failedChecks.append(.init(name: name, conclusion: conclusion.isEmpty ? state : conclusion, detailsUrl: url,
+                                                 runId: CheckLink.gitHub(url).run, jobId: CheckLink.gitHub(url).job))
             default: result.checksPassed += 1
             }
         }

@@ -16,6 +16,9 @@ public struct PullRequestDetail: Sendable, Encodable {
         /// passing / pending / failing / skipped。
         public var status: String
         public var url: String
+        /// GitHub Actions 的运行号、任务号，GitLab 的任务号；从链接里认出来的，没有时为空。
+        public var runId: String
+        public var jobId: String
     }
 
     public var target: PullRequestTarget
@@ -31,18 +34,30 @@ public struct PullRequestDetail: Sendable, Encodable {
     public var canClose = false
     public var mergeMethods: [String]
     public var mergeMethod = ""
+    /// mergeable / conflicting / unknown。
+    public var mergeable = "unknown"
+    public var autoMergeEnabled = false
+    public var canAutoMerge = false
+    public var canMarkReady = false
+    public var headBranch: String
+    public var baseBranch: String
 
     var pipelineID = 0
 
     enum CodingKeys: String, CodingKey {
         case target, body, canMerge, canReview, checks, review, state, draft, checkRuns, canRequestChanges, canClose, mergeMethods, mergeMethod
+        case mergeable, autoMergeEnabled, canAutoMerge, canMarkReady, headBranch, baseBranch
     }
 }
 
 extension [PullRequestDetail.Check] {
-    mutating func append(name: String, status: String, url: String) {
+    mutating func append(name: String, status: String, url: String, jobId: Int = 0) {
         guard count < 200 else { return }
-        append(PullRequestDetail.Check(name: name.trimmed.isEmpty ? "check" : name.trimmed, status: status, url: url.webLink))
+        let url = url.webLink
+        var ids = CheckLink.gitHub(url)
+        if ids.job.isEmpty { ids.job = CheckLink.gitLabJob(url) }
+        if ids.job.isEmpty, jobId > 0 { ids.job = String(jobId) }
+        append(PullRequestDetail.Check(name: name.trimmed.isEmpty ? "check" : name.trimmed, status: status, url: url, runId: ids.run, jobId: ids.job))
     }
 }
 
@@ -107,8 +122,22 @@ extension PullRequestWorkbench {
             body: pull[isGitLab ? "description" : "body"].string,
             state: isGitLab ? Self.mergeRequestState(pull) : Self.state(pull),
             draft: pull["draft"].bool || (isGitLab && pull["work_in_progress"].bool) || (host == .gitea && pull["title"].string.isGiteaDraftTitle),
-            mergeMethods: mergeMethods
+            mergeMethods: mergeMethods,
+            headBranch: (isGitLab ? pull["source_branch"] : pull["head"]["ref"]).string.trimmed,
+            baseBranch: (isGitLab ? pull["target_branch"] : pull["base"]["ref"]).string.trimmed
         )
+        switch host {
+        case .gitlab:
+            detail.mergeable = Self.gitLabMergeable(pull)
+            detail.autoMergeEnabled = pull["merge_when_pipeline_succeeds"].bool || pull["auto_merge_enabled"].bool
+        case .gitea, .github:
+            if host == .github { detail.autoMergeEnabled = !pull["auto_merge"].isNull }
+            if host == .github, pull["mergeable_state"].string.lowercased() == "dirty" {
+                detail.mergeable = "conflicting"
+            } else if let mergeable = pull["mergeable"].optionalBool {
+                detail.mergeable = mergeable ? "mergeable" : "conflicting"
+            }
+        }
         if isGitLab, !pull["head_pipeline"].isNull {
             detail.pipelineID = pull["head_pipeline"]["id"].int
             detail.checks = CheckRules.gitLabPipeline(pull["head_pipeline"]["status"].string)
@@ -124,7 +153,15 @@ extension PullRequestWorkbench {
         detail.canRequestChanges = detail.canReview && !isGitLab
         detail.canMerge = !detail.draft && writable && !mergeMethods.isEmpty
         detail.canClose = writable || (author != 0 && author == target.actorId)
+        detail.canMarkReady = detail.draft && detail.canClose
+        detail.canAutoMerge = !detail.draft && writable && host != .gitea
         return detail
+    }
+
+    static func gitLabMergeable(_ pull: JSON) -> String {
+        let detailed = pull["detailed_merge_status"].string.trimmed.lowercased(), legacy = pull["merge_status"].string.trimmed.lowercased()
+        if pull["has_conflicts"].bool || detailed == "conflict" || legacy == "cannot_be_merged" { return "conflicting" }
+        return detailed == "mergeable" || legacy == "can_be_merged" ? "mergeable" : "unknown"
     }
 
     private func addStatus(to store: Detail) async {
@@ -132,8 +169,12 @@ extension PullRequestWorkbench {
         let (number, sha) = (detail.target.number, detail.target.headSha)
         switch host {
         case .github:
-            if isAuthenticated, let (runs, review) = try? await gitHubChecks(number) {
-                await store.update { ($0.checkRuns, $0.checks, $0.review) = (runs.runs, runs.summary, review) }
+            if isAuthenticated, let (runs, pull) = try? await gitHubChecks(number) {
+                let review = CheckRules.gitHubReview(pull["reviewDecision"]), mergeable = Self.gitHubMergeable(pull), auto = !pull["autoMergeRequest"].isNull
+                await store.update {
+                    ($0.checkRuns, $0.checks, $0.review, $0.autoMergeEnabled) = (runs.runs, runs.summary, review, auto)
+                    if mergeable != "unknown" { $0.mergeable = mergeable }
+                }
             } else if !sha.isEmpty, let runs = try? await gitHubRESTChecks(sha) {
                 await store.update { ($0.checkRuns, $0.checks) = (runs, CheckRules.summary(runs)) }
             }
@@ -148,7 +189,7 @@ extension PullRequestWorkbench {
                 for job in jobs.array {
                     let stage = job["stage"].string
                     runs.append(name: (stage.isEmpty ? "" : "\(stage) / ") + job["name"].string,
-                                status: CheckRules.gitLabJob(job["status"].string), url: job["web_url"].string)
+                                status: CheckRules.gitLabJob(job["status"].string), url: job["web_url"].string, jobId: job["id"].int)
                 }
                 await store.update { [runs] in $0.checkRuns = runs }
             }
@@ -162,8 +203,8 @@ extension PullRequestWorkbench {
         }
     }
 
-    private func gitHubChecks(_ number: Int) async throws -> ((runs: [PullRequestDetail.Check], summary: String), String) {
-        let (items, decision) = try await gitHubCheckItems(number)
+    private func gitHubChecks(_ number: Int) async throws -> ((runs: [PullRequestDetail.Check], summary: String), JSON) {
+        let (items, pull) = try await gitHubCheckItems(number)
         var runs: [PullRequestDetail.Check] = []
         // 明细最多留 200 条，结论要看全部。
         var states: Set<String> = []
@@ -174,18 +215,26 @@ extension PullRequestWorkbench {
                         url: item["detailsUrl"].string.isEmpty ? item["targetUrl"].string : item["detailsUrl"].string)
         }
         let summary = states.isEmpty ? "none" : states.contains("failing") ? "failing" : states.contains("pending") ? "pending" : "passing"
-        return ((runs, summary), CheckRules.gitHubReview(decision))
+        return ((runs, summary), pull)
     }
 
-    /// 最新提交的全部检查和评审结论；检查多时翻页。
-    func gitHubCheckItems(_ number: Int) async throws -> (items: [JSON], decision: JSON) {
+    static func gitHubMergeable(_ pull: JSON) -> String {
+        switch pull["mergeable"].string {
+        case "MERGEABLE": "mergeable"
+        case "CONFLICTING": "conflicting"
+        default: "unknown"
+        }
+    }
+
+    /// 最新提交的全部检查，和带评审结论、能否合并的 PR；检查多时翻页。
+    func gitHubCheckItems(_ number: Int) async throws -> (items: [JSON], pull: JSON) {
         var items: [JSON] = []
         var cursor: Any = NSNull()
         var pull = JSON(nil)
         for _ in 0..<10 {
             pull = try await graphQL("""
             query($owner:String!,$name:String!,$number:Int!,$cursor:String){repository(owner:$owner,name:$name){pullRequest(number:$number){\
-            number reviewDecision commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100,after:$cursor){pageInfo{hasNextPage endCursor} nodes{\
+            number reviewDecision mergeable autoMergeRequest{mergeMethod} commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100,after:$cursor){pageInfo{hasNextPage endCursor} nodes{\
             ...on CheckRun{name status conclusion detailsUrl} ...on StatusContext{context state targetUrl}}}}}}}}}}
             """, ["owner": owner, "name": name, "number": number, "cursor": cursor])["repository"]["pullRequest"]
             guard pull["number"].int == number else { throw PullRequestFailure("Pull request not found in GraphQL response") }
@@ -194,7 +243,7 @@ extension PullRequestWorkbench {
             guard contexts["pageInfo"]["hasNextPage"].bool, !contexts["pageInfo"]["endCursor"].string.isEmpty else { break }
             cursor = contexts["pageInfo"]["endCursor"].string
         }
-        return (items, pull["reviewDecision"])
+        return (items, pull)
     }
 
     private func gitHubRESTChecks(_ sha: String) async throws -> [PullRequestDetail.Check] {

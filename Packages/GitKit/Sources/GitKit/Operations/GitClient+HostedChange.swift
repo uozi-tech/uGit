@@ -31,6 +31,9 @@ public enum GitHostedChange: Sendable, Equatable {
     // 工作树和交付（tolo 的 worktree 包）。每条 git 命令各限时 `worktreeStepLimit`。
     /// 只更新 `origin/<branch>`。
     case fetchBase(branch: String)
+    /// 把远端的一个引用取到本地的 `target`，不管是不是快进。
+    case fetchReference(String, to: String, remote: String)
+    case setUpstream(branch: String, upstream: String)
     case addWorktree(path: String, newBranch: String, at: String)
     case checkOutWorktree(path: String, branch: String)
     case removeWorktree(path: String, force: Bool)
@@ -121,6 +124,10 @@ extension GitClient {
         case .detach(let commit): return try await git(Self.switchArguments + ["--detach", commit])
         case .fetchBase(let branch):
             return try await step(Self.noHooks + ["fetch", "origin", "+refs/heads/\(branch):refs/remotes/origin/\(branch)"], in: repository)
+        case .fetchReference(let ref, let target, let remote):
+            return try await step(Self.noHooks + ["fetch", "--", remote, "+\(ref):\(target)"], in: repository)
+        case .setUpstream(let branch, let upstream):
+            return try await step(["branch", "--set-upstream-to=\(upstream)", "--", branch], in: repository)
         case .addWorktree(let path, let branch, let commit):
             return try await step(Self.noHooks + ["worktree", "add", "-b", branch, "--", path, commit], in: repository)
         case .checkOutWorktree(let path, let branch):
@@ -289,6 +296,8 @@ extension GitHostedChange: Decodable {
         case "create-branch": .createBranch(try required(.branch), at: try required(.head))
         case "detach": .detach(at: try required(.head))
         case "fetch-base": .fetchBase(branch: try required(.branch))
+        case "fetch-ref": .fetchReference(try required(.ref), to: try required(.target), remote: try required(.remote))
+        case "set-upstream": .setUpstream(branch: try required(.branch), upstream: try required(.target))
         case "worktree-create": .addWorktree(path: try required(.path), newBranch: try required(.branch), at: try required(.commit))
         case "worktree-add": .checkOutWorktree(path: try required(.path), branch: try required(.branch))
         case "worktree-remove": .removeWorktree(path: try required(.path), force: try values.decodeIfPresent(Bool.self, forKey: .force) ?? false)

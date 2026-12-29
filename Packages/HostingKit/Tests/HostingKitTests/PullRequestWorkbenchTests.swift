@@ -101,4 +101,58 @@ struct PullRequestWorkbenchTests {
         #expect("a/b c#图".pathEscaped == "a%2Fb%20c%23%E5%9B%BE")
         #expect(CheckRules.summary([]) == "none")
     }
+
+    // MARK: 检查
+
+    private func gitHub(_ extra: [String: String]) -> Table {
+        Table([
+            "GET /user": #"{"id":1,"login":"me"}"#, "GET /r": #"{"id":9,"permissions":{"push":true}}"#,
+            "GET /r/pulls/7": #"{"number":7,"title":"t","state":"open","mergeable":false,"user":{"id":2},"head":{"ref":"x","sha":"\#(Self.head)"},"base":{"ref":"main"}}"#,
+        ].merging(extra) { $1 })
+    }
+
+    @Test("只知道是哪次运行时，取里面第一个失败的任务")
+    func logOfARun() async throws {
+        let table = gitHub([
+            "GET /r/actions/runs/5/jobs": #"{"jobs":[{"id":1,"status":"completed","conclusion":"success"},{"id":2,"name":"unit","status":"completed","conclusion":"failure"}]}"#,
+            "GET /r/actions/jobs/2/logs": "\u{1B}[31mbad\u{1B}[0m\r\n\n",
+        ])
+        let log = try await workbench(.github, table).checkLog(number: 7, PullRequestCheckRequest(detailsUrl: "https://github.com/a/b/actions/runs/5"))
+        #expect(log.available && log.log == "bad" && log.lineCount == 1 && log.jobId == "2" && log.checkName == "unit")
+        #expect(table.calls.withLock { $0.last?.cache } == .logTail)
+        let missing = try await workbench(.github, gitHub([:])).checkLog(number: 7, PullRequestCheckRequest(jobId: "9"))
+        #expect(!missing.available && !missing.reason.isEmpty)
+    }
+
+    @Test("日志只留最后 150 行")
+    func logTail() {
+        let tail = CheckLogText.tail((1...200).map { "line \($0)\n" }.joined())
+        #expect(tail.lines == 150 && tail.truncated && tail.text.hasPrefix("line 51\n") && tail.text.hasSuffix("line 200"))
+        #expect(CheckLogText.tail(" \n\n").text.isEmpty)
+    }
+
+    @Test("重跑：同一次运行只重跑一回；Gitea 不支持")
+    func rerun() async throws {
+        let table = gitHub([
+            "GET /r/commits/\(Self.head)/check-runs": #"{"check_runs":[{"status":"completed","conclusion":"failure","details_url":"https://h/actions/runs/5/job/1"},{"status":"completed","conclusion":"timed_out","details_url":"https://h/actions/runs/5/job/2"},{"status":"completed","conclusion":"success","details_url":"https://h/actions/runs/6/job/3"}]}"#,
+            "POST /r/actions/runs/5/rerun-failed-jobs": "",
+        ])
+        let result = try await workbench(.github, table).rerunFailedChecks(number: 7, runId: "")
+        #expect(result.ok && result.runId == "5" && table.writes.count == 1)
+        #expect(try await !workbench(.gitea, gitea()).rerunFailedChecks(number: 7, runId: "").supported)
+    }
+
+    @Test("能不能合并、转正和自动合并")
+    func mergeability() async throws {
+        let detail = try await workbench(.github, gitHub([:])).detail(number: 7, preferredMergeMethod: "")
+        #expect(detail.mergeable == "conflicting" && detail.canAutoMerge && !detail.canMarkReady && detail.headBranch == "x" && detail.baseBranch == "main")
+        let draft = try await workbench(.gitea, gitea(title: "WIP: t")).detail(number: 7, preferredMergeMethod: "")
+        #expect(draft.canMarkReady && !draft.canAutoMerge && draft.mergeable == "unknown")
+        let table = gitea(title: "WIP: t", extra: ["PATCH /r/pulls/7": "{}"])
+        try await workbench(.gitea, table).perform(action("mark_ready"), preferredMergeMethod: "")
+        #expect(table.writes == [#"PATCH https://h/api/r/pulls/7 {"title":"t"}"#])
+        await #expect(throws: PullRequestFailure("Auto-merge unavailable")) {
+            try await self.workbench(.gitea, self.gitea()).perform(self.action("enable_auto_merge"), preferredMergeMethod: "")
+        }
+    }
 }

@@ -16,6 +16,8 @@ public struct PullRequestCall: Sendable, Equatable {
         case conditional
         /// 结果可以短暂复用，`tag` 变了就不能复用。
         case brief(tag: String)
+        /// CI 日志：纯文本，会转到别的主机（换主机时不带令牌），只要最后 256 KB；前面有省略时 `truncated` 为真。
+        case logTail
     }
 
     public var method: String
@@ -28,11 +30,13 @@ public struct PullRequestReply: Sendable {
     public var status: Int
     public var body: Data
     public var notModified: Bool
+    public var truncated: Bool
 
-    public init(status: Int, body: Data, notModified: Bool = false) {
+    public init(status: Int, body: Data, notModified: Bool = false, truncated: Bool = false) {
         self.status = status
         self.body = body
         self.notModified = notModified
+        self.truncated = truncated
     }
 }
 
@@ -230,6 +234,19 @@ public enum PullRequestMergeChoice {
     static func pick(_ methods: [String], preferred: String) -> String {
         let preferred = normalized(preferred)
         return methods.isEmpty || methods.contains(preferred) ? preferred : methods[0]
+    }
+}
+
+/// 从检查的链接里认出 CI 的编号。
+enum CheckLink {
+    /// `/actions/runs/<运行>[/job/<任务>]`；老式的 `/runs/<编号>` 是任务号。
+    static func gitHub(_ url: String) -> (run: String, job: String) {
+        if let match = url.firstMatch(of: #/\/actions\/runs\/([0-9]+)(?:\/job\/([0-9]+))?/#) { return (String(match.1), match.2.map(String.init) ?? "") }
+        return ("", url.firstMatch(of: #/\/runs\/([0-9]+)/#).map { String($0.1) } ?? "")
+    }
+
+    static func gitLabJob(_ url: String) -> String {
+        url.firstMatch(of: #/\/-\/jobs\/([0-9]+)/#).map { String($0.1) } ?? ""
     }
 }
 
