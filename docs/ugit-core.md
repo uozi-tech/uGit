@@ -42,10 +42,16 @@
 
 ## 构建
 
-`scripts/build-kernel.sh <目录> [darwin] [linux]`，要求见脚本开头。Mac 最低 macOS 15；Linux 版不依赖系统库，Alpine 也能用。
+`scripts/build-kernel.sh <目录> [darwin] [linux] [windows]`，要求见脚本开头。Mac 最低 macOS 15；Linux 版不依赖系统库，Alpine 也能用。Windows 只有 x64，要在 Windows 上运行。
 
 Windows x64 加 `windows`，在 Windows 上用 Git 自带的 `sh` 运行，要装 Swift 和 VS 的 C++ 工具。
 
 - 每个 git 放进一个作业对象，取消时连同 hook 一起终止。Windows 没有「先请它收尾」，git 的锁文件可能留下，和直接终止 git 一样。
 - 要 VC++ 运行库；没有时程序起不来，调用方应退回自己的做法。
 - arm64 没有机器验证，不提供。
+
+### 给 tolo 发布
+
+`UGIT_WINDOWS_HOST=<SSH 主机> scripts/release-kernel.sh kernel-v<版本>` 从当前提交编译全部五个版本，打包到 `build/kernel/<tag>/release`：每个平台一个 `.gz`，加上写好版本和 SHA-256 的 `git-kernel.lock`。Windows 版在那台机器的一次性虚拟机里编译。它不上传。
+
+然后在公开仓库用同一个 tag 建 Release，传上这些附件，再把 `git-kernel.lock` 里的内容换进 tolo 的 `tools/git-kernel.lock`。tolo 构建时按它下载并核对，所以发布后不要替换附件；要改就发新版本。tag 用 `kernel-v` 开头，和 App 的 `v*` 分开，不会触发 App 发版。

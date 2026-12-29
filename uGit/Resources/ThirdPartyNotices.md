@@ -1,6 +1,6 @@
 # 第三方组件 / Third-party notices
 
-uGit 以 Apache-2.0 发布，使用了下列第三方组件，各自保留原许可证。本文件随 App 打包。
+uGit 以 Apache-2.0 发布，使用了下列第三方组件，各自保留原许可证。本文件随 App 打包。编译好的 `ugit-core` 另带的组件见 `Packages/GitKit/ThirdPartyNotices-ugit-core.md`。
 
 | 组件 | 上游 | 许可证 |
 |---|---|---|
