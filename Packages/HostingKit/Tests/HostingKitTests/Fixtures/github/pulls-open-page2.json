@@ -1,0 +1,28 @@
+[
+ {
+  "number": 1,
+  "title": "PR 1",
+  "body": null,
+  "state": "open",
+  "draft": false,
+  "html_url": "https://github.com/octocat/Hello-World/pull/1",
+  "user": {
+   "login": "octocat",
+   "id": 583231,
+   "type": "User"
+  },
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-06-01T00:00:00Z",
+  "merged_at": null,
+  "head": {
+   "ref": "topic-1",
+   "sha": "0000000000000000000000000000000000000001",
+   "repo": null
+  },
+  "base": {
+   "ref": "main",
+   "sha": "ffffffffffffffffffffffffffffffffffffffff",
+   "repo": null
+  }
+ }
+]

@@ -1,0 +1,13 @@
+uGit
+Copyright 2026 柚子星云科技（深圳）有限公司 (Uozi Tech)
+
+This product is licensed under the Apache License, Version 2.0.
+
+It includes code ported from tolo (Apache License 2.0):
+  Packages/GitKit/Sources/GitKit/Operations/GitClient+Checkpoint.swift
+  Packages/HostingKit/Sources/HostingKit/Workbench/PullRequestWorkbench.swift
+  Packages/HostingKit/Sources/HostingKit/Workbench/PullRequestWorkbench+Delivery.swift
+
+Parts of the Git workflow logic follow GitHub Desktop (Copyright (c) GitHub, Inc., MIT License).
+
+Third-party licenses: uGit/Resources/ThirdPartyNotices.md

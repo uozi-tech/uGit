@@ -1,0 +1,26 @@
+# 构建产物（make 的 DerivedData 在 build/ 下）
+build/
+DerivedData/
+
+# SwiftPM 构建产物与本地状态（含 Packages/*/.build、Packages/*/.swiftpm）
+.build/
+.swiftpm/
+
+# Xcode 用户态
+xcuserdata/
+*.xcuserstate
+
+# 发版密钥（OSS / 企业微信等），只放本地
+.env*
+!.env.example
+
+# 覆盖率 / 性能采样
+*.profraw
+*.profdata
+
+# macOS
+.DS_Store
+
+# 可选：覆盖入库的 GitHub OAuth App client id（照 Config/OAuth.local.xcconfig.example）
+Config/*.local.xcconfig
+/.claude/worktrees/

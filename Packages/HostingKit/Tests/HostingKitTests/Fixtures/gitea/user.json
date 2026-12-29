@@ -1,0 +1,13 @@
+{
+  "id": 7,
+  "login": "jacky",
+  "login_name": "",
+  "full_name": "Jacky 杰",
+  "email": "jacky@example.com",
+  "avatar_url": "https://git.example.com:3000/avatars/abc123",
+  "html_url": "https://git.example.com:3000/jacky",
+  "language": "zh-CN",
+  "is_admin": false,
+  "created": "2023-01-01T08:00:00+08:00",
+  "username": "jacky"
+}

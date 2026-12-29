@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  make export-app 用的导出选项（xcodebuild -exportArchive -exportOptionsPlist）。
+  developer-id + 自动签名：配合 -allowProvisioningUpdates，由 Xcode 登录的 Apple ID 取 Team 的
+  「Developer ID Application」证书重签整个包（含嵌套代码），保留 hardened runtime、加安全时间戳。
+  uGit 不开沙盒，但 M5 起带了共享 AI provider 要的 iCloud（CloudKit 容器 iCloud.com.uozi.shared）与
+  共享钥匙串组 entitlement，这两项需要 Developer ID 描述文件：自动签名会为 com.uozi.uGit 生成并嵌进
+  Contents/embedded.provisionprofile（App ID 要先在开发者后台勾上 iCloud 并关联这个容器）。登录项
+  uGitBackgroundLauncher 只有沙盒 entitlement，不需要描述文件。teamID 与 Makefile 的 TEAM_ID 保持一致。
+-->
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>developer-id</string>
+	<key>destination</key>
+	<string>export</string>
+	<key>teamID</key>
+	<string>B4MSBHVSCA</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+</dict>
+</plist>

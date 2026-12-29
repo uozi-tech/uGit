@@ -1,0 +1,975 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6A1700000000000000000064 /* UDesignKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000062 /* UDesignKit */; };
+		6A1700000000000000000065 /* GitKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000063 /* GitKit */; };
+		6A1700000000000000000091 /* UAppKitBridge in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000090 /* UAppKitBridge */; };
+		6A170000000000000000010B /* ugit-askpass in Embed Askpass Helper */ = {isa = PBXBuildFile; fileRef = 6A1700000000000000000100 /* ugit-askpass */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		6A17000000000000000003A2 /* HostingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A17000000000000000003A1 /* HostingKit */; };
+		6A17000000000000000004A2 /* GitGraphKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A17000000000000000004A1 /* GitGraphKit */; };
+		6A1700000000000000000B01 /* AgentKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B00 /* AgentKit */; };
+		6A1700000000000000000B03 /* AgentProviders in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B02 /* AgentProviders */; };
+		6A1700000000000000000B05 /* AgentRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B04 /* AgentRuntime */; };
+		6A1700000000000000000B07 /* AgentRuntimeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B06 /* AgentRuntimeUI */; };
+		6A1700000000000000000B09 /* UControlKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B08 /* UControlKit */; };
+		6A1700000000000000000B0B /* UControlKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000B0A /* UControlKitUI */; };
+		6A1700000000000000000BE1 /* CommitMessageKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000BE0 /* CommitMessageKit */; };
+		6A1700000000000000000D02 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1700000000000000000D01 /* Sparkle */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6A1700000000000000000050 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6A1700000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1700000000000000000030;
+			remoteInfo = uGit;
+		};
+		6A1700000000000000000108 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6A1700000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1700000000000000000102;
+			remoteInfo = "ugit-askpass";
+		};
+		6A1700000000000000000C09 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6A1700000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1700000000000000000C00;
+			remoteInfo = uGitBackgroundLauncher;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6A170000000000000000010A /* Embed Askpass Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				6A170000000000000000010B /* ugit-askpass in Embed Askpass Helper */,
+			);
+			name = "Embed Askpass Helper";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6A1700000000000000000005 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		6A1700000000000000000010 /* uGit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uGit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A1700000000000000000011 /* uGitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = uGitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A1700000000000000000100 /* ugit-askpass */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "ugit-askpass"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A17000000000000000003A3 /* OAuth.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = OAuth.xcconfig; sourceTree = "<group>"; };
+		6A1700000000000000000C01 /* uGitBackgroundLauncher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = uGitBackgroundLauncher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		6A1700000000000000000021 /* Exceptions for "uGit" folder in "uGit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 6A1700000000000000000030 /* uGit */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6A1700000000000000000020 /* uGit */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6A1700000000000000000021 /* Exceptions for "uGit" folder in "uGit" target */,
+			);
+			path = uGit;
+			sourceTree = "<group>";
+		};
+		6A1700000000000000000022 /* uGitTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = uGitTests;
+			sourceTree = "<group>";
+		};
+		6A1700000000000000000101 /* uGitAskpass */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = uGitAskpass;
+			sourceTree = "<group>";
+		};
+		6A1700000000000000000C02 /* uGitBackgroundLauncher */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = uGitBackgroundLauncher;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6A1700000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A1700000000000000000064 /* UDesignKit in Frameworks */,
+				6A1700000000000000000091 /* UAppKitBridge in Frameworks */,
+				6A1700000000000000000065 /* GitKit in Frameworks */,
+				6A17000000000000000003A2 /* HostingKit in Frameworks */,
+				6A17000000000000000004A2 /* GitGraphKit in Frameworks */,
+				6A1700000000000000000B01 /* AgentKit in Frameworks */,
+				6A1700000000000000000B03 /* AgentProviders in Frameworks */,
+				6A1700000000000000000B05 /* AgentRuntime in Frameworks */,
+				6A1700000000000000000B07 /* AgentRuntimeUI in Frameworks */,
+				6A1700000000000000000B09 /* UControlKit in Frameworks */,
+				6A1700000000000000000B0B /* UControlKitUI in Frameworks */,
+				6A1700000000000000000BE1 /* CommitMessageKit in Frameworks */,
+				6A1700000000000000000D02 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000042 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000104 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000C04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6A1700000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				6A1700000000000000000004 /* Config */,
+				6A1700000000000000000020 /* uGit */,
+				6A1700000000000000000022 /* uGitTests */,
+				6A1700000000000000000101 /* uGitAskpass */,
+				6A1700000000000000000C02 /* uGitBackgroundLauncher */,
+				6A1700000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6A1700000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6A1700000000000000000010 /* uGit.app */,
+				6A1700000000000000000011 /* uGitTests.xctest */,
+				6A1700000000000000000100 /* ugit-askpass */,
+				6A1700000000000000000C01 /* uGitBackgroundLauncher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6A1700000000000000000004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				6A1700000000000000000005 /* Version.xcconfig */,
+				6A17000000000000000003A3 /* OAuth.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6A1700000000000000000030 /* uGit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A1700000000000000000081 /* Build configuration list for PBXNativeTarget "uGit" */;
+			buildPhases = (
+				6A1700000000000000000031 /* Sources */,
+				6A1700000000000000000032 /* Frameworks */,
+				6A1700000000000000000033 /* Resources */,
+				6A170000000000000000010A /* Embed Askpass Helper */,
+				6A1700000000000000000C0B /* Copy ugitctl CLI and Skills */,
+				6A1700000000000000000C0C /* Embed Background Login Item */,
+				6A1700000000000000000034 /* Set Build Number */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6A1700000000000000000109 /* PBXTargetDependency */,
+				6A1700000000000000000C0A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6A1700000000000000000020 /* uGit */,
+			);
+			name = uGit;
+			packageProductDependencies = (
+				6A1700000000000000000062 /* UDesignKit */,
+				6A1700000000000000000090 /* UAppKitBridge */,
+				6A1700000000000000000063 /* GitKit */,
+				6A17000000000000000003A1 /* HostingKit */,
+				6A17000000000000000004A1 /* GitGraphKit */,
+				6A1700000000000000000B00 /* AgentKit */,
+				6A1700000000000000000B02 /* AgentProviders */,
+				6A1700000000000000000B04 /* AgentRuntime */,
+				6A1700000000000000000B06 /* AgentRuntimeUI */,
+				6A1700000000000000000B08 /* UControlKit */,
+				6A1700000000000000000B0A /* UControlKitUI */,
+				6A1700000000000000000BE0 /* CommitMessageKit */,
+				6A1700000000000000000D01 /* Sparkle */,
+			);
+			productName = uGit;
+			productReference = 6A1700000000000000000010 /* uGit.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6A1700000000000000000040 /* uGitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A1700000000000000000082 /* Build configuration list for PBXNativeTarget "uGitTests" */;
+			buildPhases = (
+				6A1700000000000000000041 /* Sources */,
+				6A1700000000000000000042 /* Frameworks */,
+				6A1700000000000000000043 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6A1700000000000000000051 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6A1700000000000000000022 /* uGitTests */,
+			);
+			name = uGitTests;
+			productName = uGitTests;
+			productReference = 6A1700000000000000000011 /* uGitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6A1700000000000000000102 /* ugit-askpass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A1700000000000000000105 /* Build configuration list for PBXNativeTarget "ugit-askpass" */;
+			buildPhases = (
+				6A1700000000000000000103 /* Sources */,
+				6A1700000000000000000104 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6A1700000000000000000101 /* uGitAskpass */,
+			);
+			name = "ugit-askpass";
+			productName = "ugit-askpass";
+			productReference = 6A1700000000000000000100 /* ugit-askpass */;
+			productType = "com.apple.product-type.tool";
+		};
+		6A1700000000000000000C00 /* uGitBackgroundLauncher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A1700000000000000000C06 /* Build configuration list for PBXNativeTarget "uGitBackgroundLauncher" */;
+			buildPhases = (
+				6A1700000000000000000C03 /* Sources */,
+				6A1700000000000000000C04 /* Frameworks */,
+				6A1700000000000000000C05 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6A1700000000000000000C02 /* uGitBackgroundLauncher */,
+			);
+			name = uGitBackgroundLauncher;
+			productName = uGitBackgroundLauncher;
+			productReference = 6A1700000000000000000C01 /* uGitBackgroundLauncher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6A1700000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					6A1700000000000000000030 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					6A1700000000000000000040 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 6A1700000000000000000030;
+					};
+					6A1700000000000000000102 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					6A1700000000000000000C00 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 6A1700000000000000000080 /* Build configuration list for PBXProject "uGit" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 6A1700000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */,
+				6A1700000000000000000061 /* XCLocalSwiftPackageReference "Packages/GitKit" */,
+				6A17000000000000000003A0 /* XCLocalSwiftPackageReference "Packages/HostingKit" */,
+				6A17000000000000000004A0 /* XCLocalSwiftPackageReference "Packages/GitGraphKit" */,
+				6A1700000000000000000BE2 /* XCLocalSwiftPackageReference "Packages/CommitMessageKit" */,
+				6A1700000000000000000D00 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6A1700000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A1700000000000000000030 /* uGit */,
+				6A1700000000000000000040 /* uGitTests */,
+				6A1700000000000000000102 /* ugit-askpass */,
+				6A1700000000000000000C00 /* uGitBackgroundLauncher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6A1700000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000043 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000C05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		6A1700000000000000000034 /* Set Build Number */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Set Build Number";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# build 号 = 原生版的提交数：排除 Electron 版的历史（de8d0ab6bd 是它的最后一个提交，main 上的合并提交 7fe4e7b48b 把它带了进来）。\n# 拿不到（还没有提交、浅克隆缺这个提交）时退回 1。\nbuildNumber=$(git -C \"$SRCROOT\" rev-list --count HEAD ^de8d0ab6bd026797c890b92b2f85cad45ea22c6a 2>/dev/null || true)\ncase \"$buildNumber\" in\n  ''|0|*[!0-9]*) buildNumber=1 ;;\nesac\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif [ -f \"$plist\" ]; then\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $buildNumber\" \"$plist\"\nfi\n";
+		};
+		6A1700000000000000000C0B /* Copy ugitctl CLI and Skills */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/ugitctl",
+			);
+			name = "Copy ugitctl CLI and Skills";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n# 模板来自 uAppKit/Tools/xcode/copy-cli-and-skills.sh（vendor 在 scripts/build-phases/）。\n/bin/sh \"${SRCROOT}/scripts/build-phases/copy-cli-and-skills.sh\" ugitctl ugit\n";
+		};
+		6A1700000000000000000C0C /* Embed Background Login Item */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/uGitBackgroundLauncher.app",
+			);
+			name = "Embed Background Login Item";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n# 模板来自 uAppKit/Tools/xcode/embed-login-item.sh（vendor 在 scripts/build-phases/）。\n/bin/sh \"${SRCROOT}/scripts/build-phases/embed-login-item.sh\" uGitBackgroundLauncher\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A1700000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000041 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000103 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1700000000000000000C03 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6A1700000000000000000051 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A1700000000000000000030 /* uGit */;
+			targetProxy = 6A1700000000000000000050 /* PBXContainerItemProxy */;
+		};
+		6A1700000000000000000109 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A1700000000000000000102 /* ugit-askpass */;
+			targetProxy = 6A1700000000000000000108 /* PBXContainerItemProxy */;
+		};
+		6A1700000000000000000C0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A1700000000000000000C00 /* uGitBackgroundLauncher */;
+			targetProxy = 6A1700000000000000000C09 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6A1700000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A1700000000000000000005 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = B4MSBHVSCA;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6A1700000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A1700000000000000000005 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = B4MSBHVSCA;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		6A1700000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A17000000000000000003A3 /* OAuth.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = uGit/uGit.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = uGit/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = uGit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6A1700000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6A17000000000000000003A3 /* OAuth.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = uGit/uGit.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = uGit/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = uGit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6A1700000000000000000074 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/uGit.app/Contents/MacOS/uGit";
+			};
+			name = Debug;
+		};
+		6A1700000000000000000075 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/uGit.app/Contents/MacOS/uGit";
+			};
+			name = Release;
+		};
+		6A1700000000000000000106 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit.askpass;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6A1700000000000000000107 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit.askpass;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6A1700000000000000000C07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = uGitBackgroundLauncher/uGitBackgroundLauncher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = uGitBackgroundLauncher;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit.BackgroundLauncher;
+				PRODUCT_NAME = uGitBackgroundLauncher;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6A1700000000000000000C08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = uGitBackgroundLauncher/uGitBackgroundLauncher.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = uGitBackgroundLauncher;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uozi.uGit.BackgroundLauncher;
+				PRODUCT_NAME = uGitBackgroundLauncher;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6A1700000000000000000080 /* Build configuration list for PBXProject "uGit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1700000000000000000070 /* Debug */,
+				6A1700000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6A1700000000000000000081 /* Build configuration list for PBXNativeTarget "uGit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1700000000000000000072 /* Debug */,
+				6A1700000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6A1700000000000000000082 /* Build configuration list for PBXNativeTarget "uGitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1700000000000000000074 /* Debug */,
+				6A1700000000000000000075 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6A1700000000000000000105 /* Build configuration list for PBXNativeTarget "ugit-askpass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1700000000000000000106 /* Debug */,
+				6A1700000000000000000107 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6A1700000000000000000C06 /* Build configuration list for PBXNativeTarget "uGitBackgroundLauncher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1700000000000000000C07 /* Debug */,
+				6A1700000000000000000C08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6A1700000000000000000061 /* XCLocalSwiftPackageReference "Packages/GitKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GitKit;
+		};
+		6A17000000000000000003A0 /* XCLocalSwiftPackageReference "Packages/HostingKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/HostingKit;
+		};
+		6A17000000000000000004A0 /* XCLocalSwiftPackageReference "Packages/GitGraphKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GitGraphKit;
+		};
+		6A1700000000000000000BE2 /* XCLocalSwiftPackageReference "Packages/CommitMessageKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CommitMessageKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/uozi-tech/uAppKit.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 2.5.4;
+			};
+		};
+		6A1700000000000000000D00 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.9.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6A1700000000000000000062 /* UDesignKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = UDesignKit;
+		};
+		6A1700000000000000000063 /* GitKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000061 /* XCLocalSwiftPackageReference "Packages/GitKit" */;
+			productName = GitKit;
+		};
+		6A1700000000000000000090 /* UAppKitBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = UAppKitBridge;
+		};
+		6A17000000000000000003A1 /* HostingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A17000000000000000003A0 /* XCLocalSwiftPackageReference "Packages/HostingKit" */;
+			productName = HostingKit;
+		};
+		6A17000000000000000004A1 /* GitGraphKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A17000000000000000004A0 /* XCLocalSwiftPackageReference "Packages/GitGraphKit" */;
+			productName = GitGraphKit;
+		};
+		6A1700000000000000000B00 /* AgentKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = AgentKit;
+		};
+		6A1700000000000000000B02 /* AgentProviders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = AgentProviders;
+		};
+		6A1700000000000000000B04 /* AgentRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = AgentRuntime;
+		};
+		6A1700000000000000000B06 /* AgentRuntimeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = AgentRuntimeUI;
+		};
+		6A1700000000000000000B08 /* UControlKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = UControlKit;
+		};
+		6A1700000000000000000B0A /* UControlKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000060 /* XCRemoteSwiftPackageReference "uAppKit" */;
+			productName = UControlKitUI;
+		};
+		6A1700000000000000000BE0 /* CommitMessageKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000BE2 /* XCLocalSwiftPackageReference "Packages/CommitMessageKit" */;
+			productName = CommitMessageKit;
+		};
+		6A1700000000000000000D01 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A1700000000000000000D00 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6A1700000000000000000001 /* Project object */;
+}

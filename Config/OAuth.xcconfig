@@ -1,0 +1,14 @@
+// GitHub OAuth App 配置。uGit target 的 baseConfigurationReference 引用本文件，
+// project 级的 Version.xcconfig 仍照常继承。
+//
+// GitHub.com 用 OAuth App 的设备码流程（device flow）登录：只需要 client id，不需要 client secret，也没有
+// 回调 URL scheme。client id 不是秘密（设备码请求里本来就明文带着），所以 uGit 官方 OAuth App 的 id 直接写在
+// 这里入库（2026-11-17 定），发版与本地构建都不用另外准备文件。该 App 在 GitHub 上已勾 Enable Device Flow、
+// 未勾 Expire user access tokens（uGit 不处理 GitHub token 续期）。
+// 想换成自己的 OAuth App：在不入库的 OAuth.local.xcconfig 里覆盖（照 OAuth.local.xcconfig.example）。
+//
+// 值经 Info.plist 的 UGitGitHubClientID 进入 App。注意 xcconfig 里 `//` 起注释，值里不能出现 `//`。
+
+UGIT_GITHUB_CLIENT_ID = Ov23liKBsn0oNNGmFQys
+
+#include? "OAuth.local.xcconfig"

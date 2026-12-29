@@ -1,0 +1,54 @@
+[
+ {
+  "number": 3,
+  "title": "PR 3",
+  "body": null,
+  "state": "open",
+  "draft": false,
+  "html_url": "https://github.com/octocat/Hello-World/pull/3",
+  "user": {
+   "login": "octocat",
+   "id": 583231,
+   "type": "User"
+  },
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-06-03T00:00:00Z",
+  "merged_at": null,
+  "head": {
+   "ref": "topic-3",
+   "sha": "0000000000000000000000000000000000000003",
+   "repo": null
+  },
+  "base": {
+   "ref": "main",
+   "sha": "ffffffffffffffffffffffffffffffffffffffff",
+   "repo": null
+  }
+ },
+ {
+  "number": 2,
+  "title": "PR 2",
+  "body": null,
+  "state": "open",
+  "draft": false,
+  "html_url": "https://github.com/octocat/Hello-World/pull/2",
+  "user": {
+   "login": "octocat",
+   "id": 583231,
+   "type": "User"
+  },
+  "created_at": "2024-01-01T00:00:00Z",
+  "updated_at": "2024-06-02T00:00:00Z",
+  "merged_at": null,
+  "head": {
+   "ref": "topic-2",
+   "sha": "0000000000000000000000000000000000000002",
+   "repo": null
+  },
+  "base": {
+   "ref": "main",
+   "sha": "ffffffffffffffffffffffffffffffffffffffff",
+   "repo": null
+  }
+ }
+]

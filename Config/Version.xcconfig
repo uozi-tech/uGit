@@ -1,0 +1,9 @@
+// 唯一真值源：uGit 的用户可见版本号（main.feat.patch，可带 -prerelease）。
+// 不要手改 Info.plist 或 target 设置里的版本号；build 号由「Set Build Number」脚本按
+// 原生版的提交数（`git rev-list --count HEAD ^de8d0ab6bd`，排除合并进 main 的 Electron 历史）写入产物的 Info.plist。
+// 原生版重新从 1.0.0 起编号（2026-11-18 用户定）。与 Electron 版（3.x）之间没有 OTA 交接，两边版本号互不比较，老用户手动覆盖安装。
+// project 级 baseConfigurationReference 引用本文件，所有 target 继承。
+MARKETING_VERSION = 1.5.1
+
+// 工程未用 AppIntents —— 跳过 appintentsmetadataprocessor，消除它的构建 warning。
+LM_SKIP_METADATA_EXTRACTION = YES

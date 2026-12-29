@@ -1,0 +1,28 @@
+[
+  {
+    "id": 12,
+    "user": { "id": 9, "login": "reviewer" },
+    "state": "COMMENT",
+    "body": "",
+    "comments_count": 1,
+    "html_url": "https://git.example.com:3000/jacky/uGit/pulls/6#issuecomment-33",
+    "submitted_at": "2024-06-03T12:00:00+08:00"
+  },
+  {
+    "id": 13,
+    "user": { "id": 9, "login": "reviewer" },
+    "state": "APPROVED",
+    "body": "可以合了",
+    "comments_count": 0,
+    "html_url": "https://git.example.com:3000/jacky/uGit/pulls/6#issuecomment-34",
+    "submitted_at": "2024-06-03T14:00:00+08:00"
+  },
+  {
+    "id": 14,
+    "user": { "id": 10, "login": "other" },
+    "state": "REQUEST_REVIEW",
+    "body": "",
+    "comments_count": 0,
+    "submitted_at": "2024-06-03T14:30:00+08:00"
+  }
+]

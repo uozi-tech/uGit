@@ -1,0 +1,12 @@
+{
+  "data": {
+    "repository": {
+      "c0": { "statusCheckRollup": { "state": "FAILURE" } },
+      "c1": { "statusCheckRollup": null },
+      "c2": null,
+      "c3": { "statusCheckRollup": { "state": "EXPECTED" } },
+      "c4": { "statusCheckRollup": { "state": "SUCCESS" } },
+      "c5": { "statusCheckRollup": { "state": "ERROR" } }
+    }
+  }
+}

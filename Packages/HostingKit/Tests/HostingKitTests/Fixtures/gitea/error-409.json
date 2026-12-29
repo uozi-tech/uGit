@@ -1,0 +1,1 @@
+{ "message": "pull request already exists for these targets [id: 6, issue_id: 10, head_repo_id: 42, base_repo_id: 42, head_branch: feature/x, base_branch: native]", "url": "https://git.example.com:3000/api/swagger" }

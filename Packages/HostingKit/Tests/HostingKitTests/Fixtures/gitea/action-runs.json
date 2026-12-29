@@ -1,0 +1,50 @@
+{
+  "workflow_runs": [
+    {
+      "id": 41,
+      "name": "CI",
+      "display_title": "fix(wechat): carry query params",
+      "path": "ci.yml@refs/heads/dev",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "b62f6df3a1c2e4d5f60718293a4b5c6d7e8f9012",
+      "html_url": "https://git.example.com/jacky/uGit/actions/runs/41",
+      "started_at": "2026-11-12T08:00:00Z",
+      "completed_at": "2026-11-12T08:04:00Z"
+    },
+    {
+      "id": 42,
+      "name": "CI",
+      "display_title": "fix(wechat): carry query params",
+      "path": "ci.yml@refs/heads/dev",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "b62f6df3a1c2e4d5f60718293a4b5c6d7e8f9012",
+      "html_url": "https://git.example.com/jacky/uGit/actions/runs/42",
+      "started_at": "2026-11-12T09:00:00Z",
+      "completed_at": "2026-11-12T09:05:00Z"
+    },
+    {
+      "id": 43,
+      "name": "",
+      "display_title": "nightly",
+      "path": ".gitea/workflows/nightly.yaml@refs/heads/dev",
+      "event": "schedule",
+      "status": "running",
+      "conclusion": null,
+      "head_sha": "b62f6df3a1c2e4d5f60718293a4b5c6d7e8f9012",
+      "html_url": "https://git.example.com/jacky/uGit/actions/runs/43"
+    },
+    {
+      "id": 44,
+      "name": "CI",
+      "path": "other.yml@refs/heads/main",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "0000000000000000000000000000000000000000"
+    }
+  ],
+  "total_count": 4
+}

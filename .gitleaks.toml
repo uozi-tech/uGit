@@ -1,0 +1,18 @@
+# gitleaks 配置：默认规则，加上看过、确认无害的已知项。
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "测试里编的令牌和随机标记，不是真凭据"
+paths = [
+  '''(^|/)Packages/HostingKit/Tests/''',
+  '''(^|/)Packages/CommitMessageKit/(Tests|Scripts)/''',
+  '''(^|/)uGitTests/Support/UICatalog/''',
+]
+
+[[allowlists]]
+description = "公开标识：Sparkle 的 EdDSA 公钥、Gitea 内置的 git-credential-oauth 客户端 id"
+regexes = [
+  '''ZkS07iKmIlPCyTcEyY8jFluP/0HKIpy7vCpPZGeeIqI=''',
+  '''a4792ccc-144e-407e-86c9-5e7d8d9c3269''',
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 31,
+    "html_url": "https://git.example.com:3000/jacky/uGit/pulls/6#issuecomment-31",
+    "user": { "id": 7, "login": "jacky", "avatar_url": "https://git.example.com:3000/avatars/abc123" },
+    "body": "先合 `native` 再说。",
+    "created_at": "2024-06-03T11:00:00+08:00",
+    "updated_at": "2024-06-03T11:00:00+08:00"
+  },
+  {
+    "id": 35,
+    "html_url": "https://git.example.com:3000/jacky/uGit/pulls/6#issuecomment-35",
+    "user": { "id": 8, "username": "bot" },
+    "body": "CI 通过",
+    "created_at": "2024-06-03T15:00:00+08:00",
+    "updated_at": "2024-06-03T15:00:00+08:00"
+  }
+]

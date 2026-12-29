@@ -1,0 +1,33 @@
+[
+  {
+    "id": 80,
+    "user": { "login": "reviewer", "id": 9, "type": "User" },
+    "body": "",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/octocat/Hello-World/pull/1347#pullrequestreview-80",
+    "submitted_at": "2024-05-02T10:00:00Z"
+  },
+  {
+    "id": 81,
+    "user": { "login": "reviewer", "id": 9, "type": "User" },
+    "body": "命名再想想。",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/octocat/Hello-World/pull/1347#pullrequestreview-81",
+    "submitted_at": "2024-05-02T10:30:00Z"
+  },
+  {
+    "id": 82,
+    "user": { "login": "reviewer", "id": 9, "type": "User" },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/octocat/Hello-World/pull/1347#pullrequestreview-82",
+    "submitted_at": "2024-05-02T13:00:00Z"
+  },
+  {
+    "id": 83,
+    "user": { "login": "octocat", "id": 583231, "type": "User" },
+    "body": "草稿，还没提交",
+    "state": "PENDING",
+    "html_url": "https://github.com/octocat/Hello-World/pull/1347#pullrequestreview-83"
+  }
+]

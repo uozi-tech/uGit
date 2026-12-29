@@ -1,0 +1,33 @@
+{
+  "id": 1296269,
+  "name": "Hello-World",
+  "full_name": "octocat/Hello-World",
+  "owner": { "login": "octocat", "id": 583231, "avatar_url": "https://avatars.githubusercontent.com/u/583231?v=4", "html_url": "https://github.com/octocat", "type": "User" },
+  "private": false,
+  "html_url": "https://github.com/octocat/Hello-World",
+  "fork": true,
+  "clone_url": "https://github.com/octocat/Hello-World.git",
+  "ssh_url": "git@github.com:octocat/Hello-World.git",
+  "default_branch": "master",
+  "archived": false,
+  "has_issues": true,
+  "pushed_at": "2011-01-26T19:06:43Z",
+  "updated_at": "2011-01-26T19:14:43Z",
+  "permissions": { "admin": false, "push": true, "pull": true },
+  "allow_merge_commit": true,
+  "allow_squash_merge": true,
+  "allow_rebase_merge": false,
+  "parent": {
+    "id": 1296268,
+    "name": "Hello-World",
+    "full_name": "upstream/Hello-World",
+    "owner": { "login": "upstream", "id": 1, "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4", "type": "Organization" },
+    "private": false,
+    "html_url": "https://github.com/upstream/Hello-World",
+    "fork": false,
+    "clone_url": "https://github.com/upstream/Hello-World.git",
+    "ssh_url": "git@github.com:upstream/Hello-World.git",
+    "default_branch": "main",
+    "pushed_at": "2011-01-20T10:00:00Z"
+  }
+}

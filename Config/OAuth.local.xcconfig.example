@@ -1,0 +1,8 @@
+// 可选：只有想换成自己的 GitHub OAuth App 时才需要。复制为 Config/OAuth.local.xcconfig（已被 .gitignore 忽略），
+// 填的 client id 覆盖 Config/OAuth.xcconfig 里入库的官方 App。
+// 在 https://github.com/settings/developers 新建（或沿用）一个 OAuth App：
+//   - 勾选「Enable Device Flow」——uGit 用设备码流程登录 GitHub.com，没勾会报 device_flow_disabled；
+//   - 不需要 client secret（不要填进来），Authorization callback URL 填一个合法地址即可（例如 https://github.com，设备码流程不用回调）；
+//   - 不要勾「Expire user access tokens」（uGit 不处理 GitHub token 续期，勾了 8 小时后要重新登录）；
+//   - Debug 与 Release 共用同一个 App 即可（不再有回调 scheme 之分）。
+UGIT_GITHUB_CLIENT_ID = your-client-id

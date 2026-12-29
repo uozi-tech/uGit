@@ -1,0 +1,4 @@
+[
+  { "email": "jacky@example.com", "verified": true, "primary": true, "user_id": 7, "username": "jacky" },
+  { "email": "jacky@work.example.com", "primary": false }
+]

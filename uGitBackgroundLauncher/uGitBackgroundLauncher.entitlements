@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- uGit 本体不开沙盒，但登录项 helper 沿用 uAppKit 模板的硬要求：带沙盒（scripts/verify-background-launcher.py 会核）。
+         它只做一件事：按自己在包里的位置找到 uGit.app，以 --background --launch-source login-item 打开后退出。 -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+</dict>
+</plist>

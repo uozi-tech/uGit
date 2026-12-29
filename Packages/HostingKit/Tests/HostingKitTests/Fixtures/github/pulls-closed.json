@@ -1,0 +1,62 @@
+[
+  {
+    "html_url": "https://github.com/octocat/Hello-World/pull/1348",
+    "number": 1349,
+    "state": "closed",
+    "title": "feat: 新功能",
+    "body": "正文",
+    "draft": false,
+    "user": {
+      "login": "octocat",
+      "id": 583231,
+      "type": "User"
+    },
+    "created_at": "2024-05-01T10:00:00Z",
+    "updated_at": "2024-05-03T10:00:00Z",
+    "closed_at": "2024-05-03T10:00:00Z",
+    "merged_at": "2026-11-10T08:00:00Z",
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "head": {
+      "ref": "feature/x",
+      "sha": "aaaaaaa",
+      "repo": null
+    },
+    "base": {
+      "ref": "main",
+      "sha": "bbbbbbb",
+      "repo": null
+    }
+  },
+  {
+    "html_url": "https://github.com/octocat/Hello-World/pull/1348",
+    "number": 1348,
+    "state": "closed",
+    "title": "feat: 新功能",
+    "body": "正文",
+    "draft": false,
+    "user": {
+      "login": "octocat",
+      "id": 583231,
+      "type": "User"
+    },
+    "created_at": "2024-05-01T10:00:00Z",
+    "updated_at": "2024-05-03T10:00:00Z",
+    "closed_at": "2024-05-03T10:00:00Z",
+    "merged_at": null,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "head": {
+      "ref": "feature/x",
+      "sha": "aaaaaaa",
+      "repo": null
+    },
+    "base": {
+      "ref": "main",
+      "sha": "bbbbbbb",
+      "repo": null
+    }
+  }
+]

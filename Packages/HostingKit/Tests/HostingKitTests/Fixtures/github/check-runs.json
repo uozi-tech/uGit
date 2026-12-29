@@ -1,0 +1,31 @@
+{
+  "total_count": 4,
+  "check_runs": [
+    {
+      "id": 100, "name": "build", "status": "completed", "conclusion": "failure",
+      "html_url": "https://github.com/octocat/Hello-World/runs/100",
+      "details_url": "https://example.com/details/100",
+      "started_at": "2024-05-01T10:00:00Z", "completed_at": "2024-05-01T10:05:00Z",
+      "output": { "title": "Old run", "summary": "" },
+      "app": { "name": "GitHub Actions" }, "check_suite": { "id": 10 }, "pull_requests": []
+    },
+    {
+      "id": 101, "name": "build", "status": "completed", "conclusion": "success",
+      "html_url": "https://github.com/octocat/Hello-World/runs/101",
+      "started_at": "2024-05-01T11:00:00Z", "completed_at": "2024-05-01T11:03:00Z",
+      "output": { "title": "Rerun passed" },
+      "app": { "name": "GitHub Actions" }, "check_suite": { "id": 11 }, "pull_requests": []
+    },
+    {
+      "id": 102, "name": "lint", "status": "completed", "conclusion": "skipped",
+      "html_url": null, "details_url": "https://example.com/details/102",
+      "app": { "name": "GitHub Actions" }, "check_suite": { "id": 11 }, "pull_requests": []
+    },
+    {
+      "id": 103, "name": "deploy", "status": "in_progress", "conclusion": null,
+      "html_url": "https://github.com/octocat/Hello-World/runs/103",
+      "started_at": "2024-05-01T11:04:00Z",
+      "app": { "name": "Vercel" }, "check_suite": { "id": 12 }, "pull_requests": [{ "number": 7 }]
+    }
+  ]
+}

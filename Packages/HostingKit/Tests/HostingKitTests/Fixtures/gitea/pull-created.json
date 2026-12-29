@@ -1,0 +1,9 @@
+{
+  "id": 902, "index": 6,
+  "user": { "id": 7, "login": "jacky" },
+  "title": "feat: 新功能", "body": "正文", "state": "open", "merged": false, "merged_at": null,
+  "html_url": "https://git.example.com:3000/jacky/uGit/pulls/6",
+  "created_at": "2024-06-03T10:00:00Z", "updated_at": "2024-06-03T10:00:00Z",
+  "head": { "ref": "feature/x", "sha": "3333333333333333333333333333333333333333", "repo": null },
+  "base": { "ref": "native", "sha": "2222222222222222222222222222222222222222", "repo": null }
+}

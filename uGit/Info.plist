@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 中文优先：固定 zh-Hans，让 AppKit 标准菜单项（关于 / 退出 / 拷贝 / 粘贴…）与自定义界面一致显示中文，
+	     不随系统语言变化（同 uTable / uTerm）。其余键由 GENERATE_INFOPLIST_FILE 与 INFOPLIST_KEY_* 生成。 -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hans</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+	</array>
+	<!-- GitHub OAuth App 的 client id（设备码流程，不需要 secret 与回调 scheme）：值来自 Config/OAuth.xcconfig，
+	     真实 id 在不入库的 OAuth.local.xcconfig；没配置时账号页只给令牌登录。 -->
+	<key>UGitGitHubClientID</key>
+	<string>$(UGIT_GITHUB_CLIENT_ID)</string>
+	<!-- Sparkle 2 自动更新（M7 / Q14）：appcast 在 OSS uGit/，EdDSA 公钥与 uTable / uTerm / uService 共用
+	     （私钥在登录钥匙串默认 account，make appcast 的 generate_appcast 从那里取）。每 4 小时检查一次，同 uTable。
+	     不开沙盒，所以不需要 SUEnableInstallerLauncherService / mach-lookup 例外。
+	     Debug 构建同样带这些键，但 SoftwareUpdater 在 Debug / 测试宿主里不启动 Sparkle（UpdaterAvailability）。 -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://uozi-apps.oss-cn-shenzhen.aliyuncs.com/uGit/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ZkS07iKmIlPCyTcEyY8jFluP/0HKIpy7vCpPZGeeIqI=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>14400</integer>
+	<!-- M6：历史 / 图谱里拖提交（拖到分支上拣选、表格内拖动重排）。只在本进程内用，载荷是 sha。 -->
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.uozi.ugit.commit</string>
+			<key>UTTypeDescription</key>
+			<string>uGit commit</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
